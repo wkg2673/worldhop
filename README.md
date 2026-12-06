@@ -235,3 +235,5 @@ WORLDHOP is an independent fan-made project and is not affiliated with GeoGuessr
 - [world-countries](https://github.com/mledoze/countries) — ODbL
 - [Lucide](https://lucide.dev/) — ISC
 - [Framer Motion](https://motion.dev/) — MIT
+
+###### Made by wkg2673
