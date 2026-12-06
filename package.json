@@ -2,6 +2,7 @@
   "name": "worldhop",
   "private": true,
   "version": "1.0.0",
+  "author": "wkg2673 (https://github.com/wkg2673)",
   "type": "module",
   "scripts": {
     "dev": "vite",

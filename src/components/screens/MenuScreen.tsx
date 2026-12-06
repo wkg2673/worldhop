@@ -44,6 +44,7 @@ import { TopBar, type NavTarget } from '../layout/TopBar';
 import { WorldMapPanel } from '../menu/WorldMapPanel';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
+import { GitHubCredit } from '../ui/GitHubCredit';
 import { ProgressBar } from '../ui/ProgressBar';
 
 interface MenuScreenProps {
@@ -545,6 +546,10 @@ export function MenuScreen({ onStart, onNavigate }: MenuScreenProps) {
           <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-white/25">
             <Compass className="h-3.5 w-3.5" />
             WORLDHOP · Guess the world
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-2 text-[10px] font-medium text-white/30">
+            <span>Created by</span>
+            <GitHubCredit />
           </div>
           <p className="max-w-xl text-[10px] leading-relaxed text-white/25">
             Demo imagery © its Wikimedia Commons photographers, used under CC licences. Panoramax

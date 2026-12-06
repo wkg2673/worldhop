@@ -27,6 +27,7 @@ import type { ProviderId } from '../../types';
 import { TopBar, type NavTarget } from '../layout/TopBar';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
+import { GitHubCredit } from '../ui/GitHubCredit';
 import { Modal } from '../ui/Modal';
 import { Segmented } from '../ui/Segmented';
 import { Toggle } from '../ui/Toggle';
@@ -464,6 +465,12 @@ export function SettingsScreen({ onNavigate }: SettingsScreenProps) {
               <p>
                 Maps: <span className="text-white/65">Leaflet · Esri Dark Gray · OpenStreetMap</span>
               </p>
+            </div>
+            <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-white/[0.06] pt-3">
+              <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-white/30">
+                Created by
+              </span>
+              <GitHubCredit />
             </div>
             <p className="mt-3 text-[10px] leading-relaxed text-white/30">
               No accounts, no tracking, no backend. All progress lives in this browser&apos;s
