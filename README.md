@@ -221,10 +221,6 @@ Manual browser checks covered the full round loop, reveal and scoring, results a
 - A Mapillary token embedded in a frontend bundle is visible to users. Restrict it and do not treat it as a secret.
 - The basemap uses Esri's public Dark Gray Canvas tiles with an OpenStreetMap fallback, which is suitable for a demo but not guaranteed for high-traffic production use. For scale, use a tile provider account or self-host tiles.
 
-## Author
-
-Created by [wkg2673](https://github.com/wkg2673).
-
 ## Third-party notices
 
 WORLDHOP is an independent fan-made project and is not affiliated with GeoGuessr, Panoramax, KartaView, Mapillary or Wikimedia. All trademarks belong to their respective owners.
