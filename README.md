@@ -8,6 +8,10 @@ Built with React, TypeScript, Vite, Tailwind CSS, Framer Motion, Leaflet, Photo 
 
 ![WORLDHOP](https://img.shields.io/badge/WORLDHOP-guess%20the%20world-a78bfa) ![React](https://img.shields.io/badge/React-19-5eead4) ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-60a5fa) ![Vite](https://img.shields.io/badge/Vite-8-facc15)
 
+<img width="1310" height="1313" alt="image" src="https://github.com/user-attachments/assets/e759e297-94b2-4e49-94fb-fecb7969e051" />
+<img width="3436" height="1311" alt="image" src="https://github.com/user-attachments/assets/dfe58cdf-c01a-4dc5-b530-a9c8970bea16" />
+
+
 ## Highlights
 
 - **Six game modes** — Classic, No Move, NMPZ, Country Streak, Practice and a deterministic Daily Challenge.
