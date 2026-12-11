@@ -1,5 +1,4 @@
 import type { ViewConstraints } from '../types';
-import { isLiteMode } from '../lib/performance';
 import type { ImageryHandle } from './types';
 
 interface ViewerHandle extends ImageryHandle {
@@ -25,16 +24,6 @@ export async function createEquirectangularViewer(
 ): Promise<ViewerHandle> {
   const { Viewer, SYSTEM } = await import('@photo-sphere-viewer/core');
   const { container, imageUrl, constraints, onReady, onError } = args;
-  const lite = isLiteMode();
-
-  // Phones at 3x DPR render ~9x the pixels of a 1x canvas. Capping the WebGL
-  // pixel ratio and disabling antialiasing keeps panning responsive while the
-  // image itself stays full resolution. SYSTEM.load() must run first, otherwise
-  // the viewer resets the ratio from window.devicePixelRatio.
-  if (lite) {
-    SYSTEM.load();
-    SYSTEM.pixelRatio = Math.min(SYSTEM.pixelRatio || 1, 1.5);
-  }
 
   let settled = false;
   let viewer: InstanceType<typeof Viewer> | null = null;
@@ -55,6 +44,13 @@ export async function createEquirectangularViewer(
   };
 
   try {
+    // Phones at 3x DPR render ~9x the pixels of a 1x canvas. Capping the WebGL
+    // pixel ratio and disabling antialiasing keeps panning responsive while the
+    // image itself stays full resolution. SYSTEM.load() must run first, otherwise
+    // the viewer resets the ratio from window.devicePixelRatio.
+    SYSTEM.load();
+    SYSTEM.pixelRatio = Math.min(SYSTEM.pixelRatio || 1, 1.5);
+
     viewer = new Viewer({
       container,
       panorama: imageUrl,
@@ -71,12 +67,12 @@ export async function createEquirectangularViewer(
       touchmoveTwoFingers: false,
       moveSpeed: constraints.allowLook ? 1 : 0,
       zoomSpeed: constraints.allowZoom ? 1 : 0,
-      moveInertia: lite ? 0.35 : 0.8,
+      moveInertia: 0.35,
       canvasBackground: '#07070c',
       rendererParameters: {
         alpha: false,
-        antialias: !lite,
-        powerPreference: lite ? 'low-power' : 'high-performance',
+        antialias: false,
+        powerPreference: 'low-power',
         preserveDrawingBuffer: false,
       },
     });

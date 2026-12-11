@@ -5,7 +5,6 @@ import { ProgressProvider, useProgress } from './context/ProgressContext';
 import { ToastProvider } from './context/ToastContext';
 import { AmbientBackground } from './components/layout/AmbientBackground';
 import { MenuScreen } from './components/screens/MenuScreen';
-import { isLiteMode } from './lib/performance';
 import type { NavTarget } from './components/layout/TopBar';
 import type { AchievementDefinition, GameMode, GameSession } from './types';
 
@@ -134,7 +133,7 @@ function AppContent() {
 
 export default function App() {
   return (
-    <MotionConfig reducedMotion={isLiteMode() ? 'always' : 'never'}>
+    <MotionConfig reducedMotion="always">
       <SettingsProvider>
         <ProgressProvider>
           <ToastProvider>

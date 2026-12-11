@@ -1,10 +1,7 @@
 import { memo } from 'react';
-import { motion } from 'framer-motion';
 import { MapPin, Navigation, Sparkles } from 'lucide-react';
 import { COUNTRY_FEATURES } from '../../lib/countries';
-import { isLiteMode } from '../../lib/performance';
 import type { Geometry, MultiPolygon, Polygon } from 'geojson';
-import { useSettings } from '../../context/SettingsContext';
 
 const WIDTH = 1000;
 const HEIGHT = 500;
@@ -163,16 +160,8 @@ export const WorldMapArt = memo(function WorldMapArt({
 });
 
 export function WorldMapPanel() {
-  const { settings } = useSettings();
-  const lite = isLiteMode();
-  const animate = settings.animations && !lite;
   return (
-    <motion.div
-      initial={animate ? { opacity: 0, y: 24, rotateX: 4 } : false}
-      animate={{ opacity: 1, y: 0, rotateX: 0 }}
-      transition={animate ? { duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] } : { duration: 0 }}
-      className="relative mx-auto w-full max-w-[640px] lg:max-w-none"
-    >
+    <div className="relative mx-auto w-full max-w-[640px] lg:max-w-none">
       <div className="absolute -inset-8 rounded-full bg-violet-600/15 blur-3xl" aria-hidden="true" />
       <div className="glass noise relative overflow-hidden rounded-[2rem] p-2.5 shadow-[0_50px_120px_-50px_rgba(0,0,0,0.95)]">
         <div className="relative overflow-hidden rounded-[1.55rem] border border-white/[0.07]">
@@ -198,11 +187,7 @@ export function WorldMapPanel() {
         </div>
       </div>
 
-      <motion.div
-        className="absolute -right-3 top-10 hidden rounded-2xl border border-teal-300/20 bg-ink-900/80 px-4 py-3 shadow-glow-teal backdrop-blur-2xl sm:block lg:-right-8"
-        animate={animate ? { y: [0, -9, 0] } : undefined}
-        transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
-      >
+      <div className="absolute -right-3 top-10 hidden rounded-2xl border border-teal-300/20 bg-ink-900/80 px-4 py-3 shadow-glow-teal backdrop-blur-2xl sm:block lg:-right-8">
         <div className="flex items-center gap-2.5">
           <span className="grid h-8 w-8 place-items-center rounded-xl bg-teal-400/15 text-teal-300">
             <Sparkles className="h-4 w-4" />
@@ -214,13 +199,9 @@ export function WorldMapPanel() {
             <p className="font-display text-sm font-semibold text-teal-200">+5,000 pts</p>
           </div>
         </div>
-      </motion.div>
+      </div>
 
-      <motion.div
-        className="absolute -left-3 bottom-12 hidden rounded-2xl border border-violet-300/20 bg-ink-900/80 px-4 py-3 shadow-glow backdrop-blur-2xl sm:block lg:-left-10"
-        animate={animate ? { y: [0, 8, 0] } : undefined}
-        transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut', delay: 0.6 }}
-      >
+      <div className="absolute -left-3 bottom-12 hidden rounded-2xl border border-violet-300/20 bg-ink-900/80 px-4 py-3 shadow-glow backdrop-blur-2xl sm:block lg:-left-10">
         <div className="flex items-center gap-2.5">
           <span className="grid h-8 w-8 place-items-center rounded-xl bg-violet-400/15 text-violet-300">
             <MapPin className="h-4 w-4" />
@@ -234,7 +215,7 @@ export function WorldMapPanel() {
             </p>
           </div>
         </div>
-      </motion.div>
-    </motion.div>
+      </div>
+    </div>
   );
 }

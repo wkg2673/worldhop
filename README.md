@@ -5,9 +5,9 @@
 WORLDHOP is a complete, playable geography-guessing game inspired by GeoGuessr. Explore 360° places, read the details, drop a pin on the map, and chase the perfect hop. Five rounds, 25,000 points, six ways to play.
 
 
-### Phones use an automatic performance mode
+### Lightweight by design
 
-On touch devices and low-power hardware WORLDHOP switches to a lighter, static theme so gameplay stays smooth. Desktops keep the full visual effects. Force either mode with `?perf=lite` or `?perf=full`.
+WORLDHOP uses a flat, static theme with no heavy blur or background animations, so it stays smooth on phones and low-power hardware as well as on desktop.
 
 Built with React, TypeScript, Vite, Tailwind CSS, Framer Motion, Leaflet, Photo Sphere Viewer and LocalStorage. The app is frontend-only and deploys to Netlify. [LIVE DEMO][demo]
 

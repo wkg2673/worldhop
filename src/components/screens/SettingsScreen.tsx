@@ -332,7 +332,7 @@ export function SettingsScreen({ onNavigate }: SettingsScreenProps) {
                   onChange={(value) => updateSettings({ units: value })}
                 />
               </SettingRow>
-              <SettingRow title="Animations" description="Ambient motion and transitions. Turn off for a calmer UI.">
+              <SettingRow title="Animations" description="Interface transitions. Turn off for a calmer UI.">
                 <Toggle
                   checked={settings.animations}
                   onChange={(checked) => updateSettings({ animations: checked })}
