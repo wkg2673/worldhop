@@ -1,4 +1,4 @@
-[demo]: https://worldhop.netlify.app/
+[link]: https://worldhop.netlify.app/
 
 # WORLDHOP
 
@@ -9,7 +9,7 @@ WORLDHOP is a complete, playable geography-guessing game inspired by GeoGuessr. 
 
 WORLDHOP uses a flat, static theme with no heavy blur or background animations, so it stays smooth on phones and low-power hardware as well as on desktop.
 
-Built with React, TypeScript, Vite, Tailwind CSS, Framer Motion, Leaflet, Photo Sphere Viewer and LocalStorage. The app is frontend-only and deploys to Netlify. [LIVE DEMO][demo]
+Built with React, TypeScript, Vite, Tailwind CSS, Framer Motion, Leaflet, Photo Sphere Viewer and LocalStorage. The app is frontend-only and deploys to Netlify. [PLAY HERE][link]
 
 ![WORLDHOP](https://img.shields.io/badge/WORLDHOP-guess%20the%20world-a78bfa) ![React](https://img.shields.io/badge/React-19-5eead4) ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-60a5fa) ![Vite](https://img.shields.io/badge/Vite-8-facc15)
 
