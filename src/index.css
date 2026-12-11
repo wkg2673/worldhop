@@ -464,6 +464,86 @@
   pointer-events: none;
 }
 
+/* ---------- Lite performance mode ----------
+   Applied automatically on phones, small tablets and weak hardware. All the
+   expensive compositing is replaced with flat, static equivalents: no
+   backdrop-filter, no animated 70px blurs, no fixed background repaints and no
+   endless CSS keyframes. */
+html.perf-lite body {
+  background-color: var(--color-ink-950);
+  background-image: linear-gradient(180deg, #0a0814 0%, #06060b 52%, #07100f 100%);
+  background-attachment: scroll;
+}
+
+html.perf-lite .glass,
+html.perf-lite .glass-strong,
+html.perf-lite .glass-subtle,
+html.perf-lite [class*='backdrop-blur'] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html.perf-lite .glass {
+  background: rgba(16, 16, 27, 0.94);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.05) inset,
+    0 10px 24px -20px rgba(0, 0, 0, 0.85);
+}
+
+html.perf-lite .glass-strong {
+  background: rgba(9, 9, 16, 0.97);
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.05) inset;
+}
+
+html.perf-lite .glass-subtle {
+  background: rgba(255, 255, 255, 0.045);
+}
+
+/* Decorative layers only — never real content. */
+html.perf-lite .orb,
+html.perf-lite .noise::after,
+html.perf-lite .map-scan,
+html.perf-lite .shine::after,
+html.perf-lite .blur-sm,
+html.perf-lite .blur-md,
+html.perf-lite .blur-lg,
+html.perf-lite .blur-xl,
+html.perf-lite .blur-2xl,
+html.perf-lite .blur-3xl {
+  display: none !important;
+}
+
+html.perf-lite .map-route,
+html.perf-lite .reveal-path,
+html.perf-lite .guess-pin::before,
+html.perf-lite .animate-ping,
+html.perf-lite .animate-pulse {
+  animation: none !important;
+}
+
+html.perf-lite .guess-pin::before {
+  opacity: 0.28;
+  transform: scale(1);
+}
+
+html.perf-lite .grid-fade {
+  opacity: 0.45;
+}
+
+html.perf-lite .worldhop-map .leaflet-tile-pane {
+  filter: none;
+}
+
+html.perf-lite .world-map-art .map-dot {
+  filter: none !important;
+}
+
+html.perf-lite .worldhop-map .leaflet-control-zoom a,
+html.perf-lite .worldhop-map .leaflet-control-attribution {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

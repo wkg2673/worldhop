@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import * as L from 'leaflet';
 import { Maximize2, Minimize2, MousePointerClick } from 'lucide-react';
+import { isLiteMode } from '../../lib/performance';
 import type { Guess, RoundResult } from '../../types';
 import { cn } from '../../lib/utils';
 
@@ -45,6 +46,7 @@ function addBasemap(map: L.Map): void {
 }
 
 function createBaseMap(container: HTMLElement): L.Map {
+  const lite = isLiteMode();
   const map = L.map(container, {
     zoomControl: true,
     worldCopyJump: true,
@@ -52,6 +54,11 @@ function createBaseMap(container: HTMLElement): L.Map {
     maxZoom: 18,
     zoomSnap: 0.5,
     wheelPxPerZoomLevel: 90,
+    // Animated zoom/fade forces full tile-pane repaints; instant zoom is
+    // noticeably smoother on phone GPUs.
+    zoomAnimation: !lite,
+    fadeAnimation: !lite,
+    markerZoomAnimation: !lite,
   });
   addBasemap(map);
   map.setView([24, 8], 2);

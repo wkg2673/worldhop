@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { MODE_BY_ID } from '../data/modes';
 import { sound } from '../lib/audio';
-import { countryAt } from '../lib/countries';
 import { haversineKm, scoreForDistance } from '../lib/geo';
 import { buildGameSetup, finalizeSession } from '../lib/game';
 import { shuffle } from '../lib/seeded';
@@ -30,6 +29,13 @@ interface UseGameArgs {
 export function useGame({ mode, providerId, settings, onComplete }: UseGameArgs) {
   const [setup] = useState<GameSetup>(() => buildGameSetup(mode, providerId, settings));
   const provider = getProvider(setup.providerId);
+
+  // Warm the detailed border data while the first panorama loads so the first
+  // streak guess never waits on a network request.
+  useEffect(() => {
+    if (setup.mode !== 'streak') return;
+    void import('../lib/countryLookup');
+  }, [setup.mode]);
   const [phase, setPhase] = useState<GamePhase>('loading');
   const [current, setCurrent] = useState<ResolvedLocation | null>(null);
   const [guess, setGuessState] = useState<Guess | null>(null);
@@ -220,7 +226,7 @@ export function useGame({ mode, providerId, settings, onComplete }: UseGameArgs)
   );
 
   const submit = useCallback(
-    (timedOut = false) => {
+    async (timedOut = false) => {
       if (phaseRef.current !== 'playing' || !current || submittingRef.current) return;
       submittingRef.current = true;
       const placed = guessRef.current;
@@ -228,7 +234,13 @@ export function useGame({ mode, providerId, settings, onComplete }: UseGameArgs)
         ? haversineKm({ lat: current.location.lat, lng: current.location.lng }, placed)
         : null;
       const score = distanceKm === null ? 0 : scoreForDistance(distanceKm);
-      const guessedCountry = placed ? countryAt(placed.lat, placed.lng) : null;
+
+      // Country lookup needs detailed borders, so it is fetched on demand and
+      // only for streak games. Other modes never pay for it.
+      const guessedCountry =
+        placed && setup.mode === 'streak'
+          ? (await import('../lib/countryLookup')).countryAt(placed.lat, placed.lng)
+          : null;
       const countryCorrect =
         setup.mode === 'streak'
           ? Boolean(
@@ -284,7 +296,7 @@ export function useGame({ mode, providerId, settings, onComplete }: UseGameArgs)
         sound.play('tick');
       }
       if (remaining <= 0) {
-        submitRef.current(true);
+        void submitRef.current(true);
       }
     };
     tick();

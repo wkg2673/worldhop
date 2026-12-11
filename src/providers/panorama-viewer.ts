@@ -1,4 +1,5 @@
 import type { ViewConstraints } from '../types';
+import { isLiteMode } from '../lib/performance';
 import type { ImageryHandle } from './types';
 
 interface ViewerHandle extends ImageryHandle {
@@ -22,8 +23,18 @@ export interface PanoViewerArgs {
 export async function createEquirectangularViewer(
   args: PanoViewerArgs,
 ): Promise<ViewerHandle> {
-  const { Viewer } = await import('@photo-sphere-viewer/core');
+  const { Viewer, SYSTEM } = await import('@photo-sphere-viewer/core');
   const { container, imageUrl, constraints, onReady, onError } = args;
+  const lite = isLiteMode();
+
+  // Phones at 3x DPR render ~9x the pixels of a 1x canvas. Capping the WebGL
+  // pixel ratio and disabling antialiasing keeps panning responsive while the
+  // image itself stays full resolution. SYSTEM.load() must run first, otherwise
+  // the viewer resets the ratio from window.devicePixelRatio.
+  if (lite) {
+    SYSTEM.load();
+    SYSTEM.pixelRatio = Math.min(SYSTEM.pixelRatio || 1, 1.5);
+  }
 
   let settled = false;
   let viewer: InstanceType<typeof Viewer> | null = null;
@@ -60,7 +71,14 @@ export async function createEquirectangularViewer(
       touchmoveTwoFingers: false,
       moveSpeed: constraints.allowLook ? 1 : 0,
       zoomSpeed: constraints.allowZoom ? 1 : 0,
+      moveInertia: lite ? 0.35 : 0.8,
       canvasBackground: '#07070c',
+      rendererParameters: {
+        alpha: false,
+        antialias: !lite,
+        powerPreference: lite ? 'low-power' : 'high-performance',
+        preserveDrawingBuffer: false,
+      },
     });
 
     viewer.addEventListener('ready', succeed, { once: true });

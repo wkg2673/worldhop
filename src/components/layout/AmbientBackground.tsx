@@ -1,9 +1,25 @@
 import { motion } from 'framer-motion';
 import { sound } from '../../lib/audio';
+import { isLiteMode } from '../../lib/performance';
 import { useSettings } from '../../context/SettingsContext';
 
 export function AmbientBackground() {
   const { settings } = useSettings();
+  const lite = isLiteMode();
+
+  // Low-power mode: static gradient and grid only. No 70px blurs, no infinite
+  // transforms, nothing that forces the compositor to keep working while idle.
+  if (lite) {
+    return (
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+        <div className="absolute inset-0 bg-ink-950/45" />
+        <div className="absolute inset-0 grid-fade opacity-40" />
+        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink-950 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-ink-950 to-transparent" />
+      </div>
+    );
+  }
+
   return (
     <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
       <div className="absolute inset-0 bg-ink-950" />

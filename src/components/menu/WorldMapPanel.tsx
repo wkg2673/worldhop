@@ -1,6 +1,8 @@
+import { memo } from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Navigation, Sparkles } from 'lucide-react';
 import { COUNTRY_FEATURES } from '../../lib/countries';
+import { isLiteMode } from '../../lib/performance';
 import type { Geometry, MultiPolygon, Polygon } from 'geojson';
 import { useSettings } from '../../context/SettingsContext';
 
@@ -86,11 +88,15 @@ function arcPath(from: [number, number], to: [number, number]): string {
   return `M${x1},${y1}Q${midX},${midY - lift} ${x2},${y2}`;
 }
 
-export function WorldMapArt({ className = '' }: { className?: string }) {
+export const WorldMapArt = memo(function WorldMapArt({
+  className = '',
+}: {
+  className?: string;
+}) {
   return (
     <svg
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-      className={className}
+      className={`world-map-art ${className}`.trim()}
       role="img"
       aria-label="Stylised world map with travel routes"
     >
@@ -146,7 +152,7 @@ export function WorldMapArt({ className = '' }: { className?: string }) {
         return (
           <g key={city.name}>
             <circle cx={x} cy={y} r="8" fill={color} opacity="0.1" />
-            <circle cx={x} cy={y} r="3" fill={color} filter="url(#dot-glow)" />
+            <circle className="map-dot" cx={x} cy={y} r="3" fill={color} filter="url(#dot-glow)" />
           </g>
         );
       })}
@@ -154,15 +160,17 @@ export function WorldMapArt({ className = '' }: { className?: string }) {
       <rect width={WIDTH} height={HEIGHT} fill="url(#map-vignette)" pointerEvents="none" />
     </svg>
   );
-}
+});
 
 export function WorldMapPanel() {
   const { settings } = useSettings();
+  const lite = isLiteMode();
+  const animate = settings.animations && !lite;
   return (
     <motion.div
-      initial={settings.animations ? { opacity: 0, y: 24, rotateX: 4 } : false}
+      initial={animate ? { opacity: 0, y: 24, rotateX: 4 } : false}
       animate={{ opacity: 1, y: 0, rotateX: 0 }}
-      transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+      transition={animate ? { duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] } : { duration: 0 }}
       className="relative mx-auto w-full max-w-[640px] lg:max-w-none"
     >
       <div className="absolute -inset-8 rounded-full bg-violet-600/15 blur-3xl" aria-hidden="true" />
@@ -192,7 +200,7 @@ export function WorldMapPanel() {
 
       <motion.div
         className="absolute -right-3 top-10 hidden rounded-2xl border border-teal-300/20 bg-ink-900/80 px-4 py-3 shadow-glow-teal backdrop-blur-2xl sm:block lg:-right-8"
-        animate={settings.animations ? { y: [0, -9, 0] } : undefined}
+        animate={animate ? { y: [0, -9, 0] } : undefined}
         transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
       >
         <div className="flex items-center gap-2.5">
@@ -210,7 +218,7 @@ export function WorldMapPanel() {
 
       <motion.div
         className="absolute -left-3 bottom-12 hidden rounded-2xl border border-violet-300/20 bg-ink-900/80 px-4 py-3 shadow-glow backdrop-blur-2xl sm:block lg:-left-10"
-        animate={settings.animations ? { y: [0, 8, 0] } : undefined}
+        animate={animate ? { y: [0, 8, 0] } : undefined}
         transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut', delay: 0.6 }}
       >
         <div className="flex items-center gap-2.5">
